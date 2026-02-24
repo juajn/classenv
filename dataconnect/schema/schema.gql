@@ -1,0 +1,37 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+}
+
+type Income @table {
+  user: User!
+  amount: Float!
+  date: Date!
+  description: String!
+}
+
+type FixedExpense @table {
+  user: User!
+  name: String!
+  amount: Float!
+  frequency: String!
+  startDate: Date!
+  description: String
+}
+
+type Expense @table {
+  user: User!
+  amount: Float!
+  description: String!
+  date: Date!
+  category: Category!
+  recipient: String
+}
+
+type Category @table {
+  user: User!
+  name: String!
+  description: String
+}

@@ -1,0 +1,19 @@
+# Node
+node_modules/
+frontend/node_modules/
+.cache/
+
+# Python
+.venv/
+__pycache__/
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log
+# Secrets
+service-account.json
+backend/service-account.json
+.venv

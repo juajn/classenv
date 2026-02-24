@@ -1,0 +1,40 @@
+mutation CreateNewUser($email: String!, $username: String!, $displayName: String) @auth(level: USER) {
+  user_insert(data: {
+    email: $email,
+    username: $username,
+    displayName: $displayName,
+    createdAt_expr: "request.time"
+  })
+}
+
+query GetCurrentUser @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    id
+    email
+    username
+    displayName
+    createdAt
+  }
+}
+
+mutation CreateNewExpense($categoryId: UUID!, $amount: Float!, $date: Date!, $description: String!, $recipient: String) @auth(level: USER) {
+  expense_insert(data: {
+    categoryId: $categoryId,
+    amount: $amount,
+    date: $date,
+    description: $description,
+    recipient: $recipient,
+    userId_expr: "auth.uid"
+  })
+}
+
+query ListExpensesForCurrentUser @auth(level: USER) {
+  expenses(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    categoryId
+    amount
+    date
+    description
+    recipient
+  }
+}
